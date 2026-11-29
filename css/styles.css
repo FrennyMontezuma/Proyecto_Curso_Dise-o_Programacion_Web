@@ -416,7 +416,7 @@ body:has(#vista option[value="colaborador"]:checked) #dashboard .admin-only {
   color: var(--color-navy);
 }
 
-/* ---------- Dashboard ---------- */
+/*  Dashboard  */
 .tiles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1177,7 +1177,7 @@ td a {
   padding: 4px var(--space-1);
 }
 
-/* ---------- Mensajes y validación de formularios (JavaScript) ---------- */
+/* Mensajes y validación de formularios  */
 .aviso--error {
   background: var(--color-danger-bg);
   border-color: var(--color-danger-bd);
@@ -1229,4 +1229,21 @@ textarea {
   .form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Feriados y vacaciones  */
+/* Botones con aspecto de enlace para Editar / Eliminar */
+.enlace-accion {
+  font: inherit;
+  font-size: var(--fs-xs);
+  padding: 4px var(--space-1);
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.enlace-accion:hover {
+  color: var(--color-primary-dark);
 }

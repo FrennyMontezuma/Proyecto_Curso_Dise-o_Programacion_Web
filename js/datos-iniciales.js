@@ -39,8 +39,9 @@ let reportes = cargarDatos("rk_reportes", [
   { id: 3, fecha: "2026-11-20", colaborador: "Jeiferson Rivera", proyectoId: 3, horas: 8, descripcion: "Desarrollo del módulo de reportes.",           estado: "Registrado" }
 ]);
 
-// Lista de solicitudes de vacaciones
-let vacaciones = cargarDatos("rk_vacaciones", [
-  { id: 1, colaborador: "Geisel Araya",     rango: "21/12 – 24/12", dias: 4, proyecto: "Proyecto A", estado: "Pendiente" },
-  { id: 2, colaborador: "Jeiferson Rivera", rango: "15/08 – 20/08", dias: 5, proyecto: "Proyecto B", estado: "Pendiente" }
+// Lista de solicitudes de vacaciones. Los días y la validación se calculan con los feriados y períodos
+let vacaciones = cargarDatos("rk_solicitudes", [
+  { id: 1, colaborador: "Geisel Araya",     proyectoId: 2, desde: "2026-12-21", hasta: "2026-12-24", creada: "2026-11-20", estado: "Pendiente" },
+  { id: 2, colaborador: "Jeiferson Rivera", proyectoId: 3, desde: "2026-07-06", hasta: "2026-07-10", creada: "2026-06-20", estado: "Pendiente" },
+  { id: 3, colaborador: "Frenny Montezuma", proyectoId: 1, desde: "2027-03-02", hasta: "2027-03-10", creada: "2026-11-22", estado: "Pendiente" }
 ]);

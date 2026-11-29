@@ -58,8 +58,9 @@ const resolverVacaciones = (id, aprobar) => {
   // Cambia el estado según el botón presionado
   if (aprobar) { solicitud.estado = "Aprobada"; } else { solicitud.estado = "Rechazada"; }
   // Guarda el cambio, dibuja de nuevo las tarjetas y avisa
-  guardarDatos("rk_vacaciones", vacaciones);
-  pintarAprobaciones();
+  guardarDatos("rk_solicitudes", vacaciones);
+  // Refresca todo para que también cambien la tabla de solicitudes, el calendario y los KPI
+  refrescarTodo();
   mostrarMensajeGlobal(`Solicitud de ${solicitud.colaborador}: ${solicitud.estado.toLowerCase()}.`);
 };
 
@@ -80,7 +81,7 @@ const pintarAprobaciones = () => {
     // Una tarjeta por solicitud, con nombre, rango y estado
     const tarjeta = crear("article", "box box--soft mb-2");
     tarjeta.appendChild(crear("h3", "", v.colaborador));
-    tarjeta.appendChild(crear("p", "text-muted", `${v.rango} · ${v.dias} días · ${v.proyecto}`));
+    tarjeta.appendChild(crear("p", "text-muted", `${textoRangoSolicitud(v)} · ${diasHabiles(v.desde, v.hasta)} días · ${nombreProyecto(v.proyectoId)}`));
     tarjeta.appendChild(crearInsignia(v.estado, tipoInsignia(v.estado)));
     // Solo las solicitudes pendientes muestran botones
     if (v.estado === "Pendiente") {

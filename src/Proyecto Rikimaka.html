@@ -235,18 +235,20 @@
           <!--formularios de admin-->
           <div class="stack admin-only">
             <section class="box">
-              <h2 class="box__title">Nuevo día feriado</h2>
+              <h2 class="box__title" id="titulo-form-feriado">Nuevo día feriado</h2>
               <p class="aviso" id="msg-feriado" role="status"></p>
-              <form id="form-feriado" action="#feriados">
+              <form id="form-feriado" novalidate>
                 <input type="hidden" id="feriado-id">
                 <div class="field">
                   <label for="feriado-nombre">Nombre del feriado</label>
-                  <input type="text" id="feriado-nombre" placeholder="Ej:Día del Trabajador">
+                  <input type="text" id="feriado-nombre" placeholder="Ej: Día del Trabajador" aria-describedby="error-feriado-nombre">
+                  <p class="field__error" id="error-feriado-nombre" role="alert"></p>
                 </div>
                 <div class="form-grid">
                   <div class="field">
                     <label for="feriado-fecha">Fecha *</label>
-                    <input type="date" id="feriado-fecha">
+                    <input type="date" id="feriado-fecha" aria-describedby="error-feriado-fecha">
+                    <p class="field__error" id="error-feriado-fecha" role="alert"></p>
                   </div>
                   <div class="field">
                     <label for="feriado-tipo">Tipo</label>
@@ -258,42 +260,47 @@
                 </div>
                 <label class="check"><input type="checkbox" id="feriado-anual"> Se repite cada año</label>
                 <div class="contenedor-flex">
-                  <button type="submit" class="btn btn--primary btn--wide">Guardar feriado</button>
-                  <button type="reset" class="btn btn--gray btn--wide" id="btn-cancelar-feriado">Cancelar</button>
+                  <button type="submit" class="btn btn--primary btn--wide" id="btn-guardar-feriado">Guardar feriado</button>
+                  <button type="button" class="btn btn--gray btn--wide" id="btn-cancelar-feriado">Cancelar</button>
                 </div>
               </form>
             </section>
 
             <section class="box">
-              <h2 class="box__title">Nuevo período de vacaciones</h2>
+              <h2 class="box__title" id="titulo-form-periodo">Nuevo período de vacaciones</h2>
               <p class="aviso" id="msg-periodo" role="status"></p>
-              <form id="form-periodo" action="#feriados">
+              <form id="form-periodo" novalidate>
                 <input type="hidden" id="periodo-id">
                 <div class="field">
                   <label for="periodo-nombre">Nombre del período *</label>
-                  <input type="text" id="periodo-nombre" placeholder="Ej: Fin de año">
+                  <input type="text" id="periodo-nombre" placeholder="Ej: Fin de año" aria-describedby="error-periodo-nombre">
+                  <p class="field__error" id="error-periodo-nombre" role="alert"></p>
                 </div>
                 <div class="form-grid">
                   <div class="field">
                     <label for="periodo-desde">Desde *</label>
-                    <input type="date" id="periodo-desde">
+                    <input type="date" id="periodo-desde" aria-describedby="error-periodo-desde">
+                    <p class="field__error" id="error-periodo-desde" role="alert"></p>
                   </div>
                   <div class="field">
                     <label for="periodo-hasta">Hasta *</label>
-                    <input type="date" id="periodo-hasta">
+                    <input type="date" id="periodo-hasta" aria-describedby="error-periodo-hasta">
+                    <p class="field__error" id="error-periodo-hasta" role="alert"></p>
                   </div>
                   <div class="field">
                     <label for="periodo-max">Máximo de días vacacionales</label>
-                    <input type="number" id="periodo-max" min="0" placeholder="00">
+                    <input type="number" id="periodo-max" min="1" placeholder="00" aria-describedby="error-periodo-max">
+                    <p class="field__error" id="error-periodo-max" role="alert"></p>
                   </div>
                   <div class="field">
                     <label for="periodo-anticipacion">Anticipación mínima (días)</label>
-                    <input type="number" id="periodo-anticipacion" min="0" placeholder="00">
+                    <input type="number" id="periodo-anticipacion" min="0" placeholder="00" aria-describedby="error-periodo-anticipacion">
+                    <p class="field__error" id="error-periodo-anticipacion" role="alert"></p>
                   </div>
                 </div>
                 <div class="contenedor-flex">
-                  <button type="submit" class="btn btn--primary btn--wide">Guardar período</button>
-                  <button type="reset" class="btn btn--gray btn--wide" id="btn-cancelar-periodo">Cancelar</button>
+                  <button type="submit" class="btn btn--primary btn--wide" id="btn-guardar-periodo">Guardar período</button>
+                  <button type="button" class="btn btn--gray btn--wide" id="btn-cancelar-periodo">Cancelar</button>
                 </div>
               </form>
             </section>
@@ -321,53 +328,7 @@
                     <th>D</th>
                   </tr>
                 </thead>
-                <tbody id="cuerpo-calendario">
-                  <tr>
-                    <td></td>
-                    <td>1</td>
-                    <td>2</td>
-                    <td>3</td>
-                    <td>4</td>
-                    <td>5</td>
-                    <td>6</td>
-                  </tr>
-                  <tr>
-                    <td>7</td>
-                    <td>8</td>
-                    <td>9</td>
-                    <td>10</td>
-                    <td>11</td>
-                    <td>12</td>
-                    <td>13</td>
-                  </tr>
-                  <tr>
-                    <td>14</td>
-                    <td>15</td>
-                    <td>16</td>
-                    <td>17</td>
-                    <td>18</td>
-                    <td>19</td>
-                    <td>20</td>
-                  </tr>
-                  <tr>
-                    <td class="vacaciones">21</td>
-                    <td class="vacaciones">22</td>
-                    <td class="vacaciones">23</td>
-                    <td class="vacaciones">24</td>
-                    <td class="feriado">25</td>
-                    <td class="vacaciones">26</td>
-                    <td class="vacaciones">27</td>
-                  </tr>
-                  <tr>
-                    <td class="vacaciones">28</td>
-                    <td class="vacaciones">29</td>
-                    <td class="vacaciones">30</td>
-                    <td class="vacaciones">31</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                  </tr>
-                </tbody>
+                <tbody id="cuerpo-calendario"></tbody>
               </table>
               <div class="legend">
                 <span><i></i>Día feriado</span>
@@ -386,25 +347,7 @@
                       <th>Tipo</th>
                       <th class="admin-only">Acciones</th></tr>
                   </thead>
-                  <tbody id="tabla-feriados">
-                    <tr>
-                      <td>01/01</td>
-                      <td>Año Nuevo</td>
-                      <td>Nacional</td>
-                      <td class="admin-only">
-                        <a href="#feriados">Editar</a> 
-                        <a href="#feriados">Eliminar</a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>01/05</td>
-                      <td>Día del Trabajador</td>
-                      <td>Nacional</td>
-                      <td class="admin-only">
-                        <a href="#feriados">Editar</a>
-                        <a href="#feriados">Eliminar</a></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="tabla-feriados"></tbody>
                 </table>
               </div>
 
@@ -419,28 +362,11 @@
                       <th class="admin-only">Acciones</th>
                     </tr>
                   </thead>
-                  <tbody id="tabla-periodos">
-                    <tr>
-                      <td>Fin de año</td>
-                      <td>21/12 - 31/12</td>
-                      <td>8</td>
-                      <td class="admin-only">
-                        <a href="#feriados">Editar</a>
-                        <a href="#feriados">Eliminar</a>
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>Medio año</td>
-                      <td>01/07 - 15/07</td>
-                      <td>5</td>
-                      <td class="admin-only">
-                        <a href="#feriados">Editar</a> 
-                        <a href="#feriados">Eliminar</a></td>
-                    </tr>
-                  </tbody>
+                  <tbody id="tabla-periodos"></tbody>
                 </table>
               </div>
             </section>
+
           </div>
         </div>
       </section>
@@ -467,44 +393,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="tabla-solicitudes">
-                <tr>
-                  <td>Geisel Araya</td>
-                  <td>21/12 - 24/12</td>
-                  <td>4</td>
-                  <td>Portal Universitario</td>
-                  <td><span class="badge badge--ok">Dentro del rango</span></td>
-                  <td><span class="badge badge--warn">Pendiente</span></td>
-                  <td>
-                    <button type="button" class="btn btn--primary btn--sm">Aprobar</button>
-                    <button type="button" class="btn btn--gray btn--sm">Rechazar</button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Jeiferson Rivera</td>
-                  <td>15/08 - 20/08</td>
-                  <td>5</td>
-                  <td>Módulo Rikimaka</td>
-                  <td><span class="badge badge--ok">Dentro del rango</span></td>
-                  <td><span class="badge badge--warn">Pendiente</span></td>
-                  <td>
-                    <button type="button" class="btn btn--primary btn--sm">Aprobar</button>
-                    <button type="button" class="btn btn--gray btn--sm">Rechazar</button>
-                  </td>
-                </tr>
-                <tr>
-                  <td>Frenny Montezuma</td>
-                  <td>02/03 - 10/03</td>
-                  <td>7</td>
-                  <td>Sistema CuidApp</td>
-                  <td><span class="badge badge--danger">Fuera de rango</span></td>
-                  <td><span class="badge badge--warn">Pendiente</span></td>
-                  <td>
-                    <button type="button" class="btn btn--primary btn--sm">Aprobar</button>
-                    <button type="button" class="btn btn--gray btn--sm">Rechazar</button>
-                  </td>
-                </tr>
-              </tbody>
+              <tbody id="tabla-solicitudes"></tbody>
             </table>
           </div>
         </section>
@@ -513,7 +402,8 @@
         <section class="mb-4">
           <h2>Reportes y métricas</h2>
           <p class="text-muted">Indicadores del rango seleccionado</p>
-          <form id="form-metricas" action="#solicitudes" class="contenedor-flex contenedor-flex--end mb-3">
+          <p class="aviso" id="msg-metricas" role="status"></p>
+          <form id="form-metricas" novalidate class="contenedor-flex contenedor-flex--end mb-3">
             <div class="field field--fixed m-0">
               <label for="metricas-desde">Desde</label>
               <input type="date" id="metricas-desde">
@@ -524,12 +414,7 @@
             </div>
             <div class="field field--fixed m-0">
               <label for="metricas-proyecto">Proyecto</label>
-              <select id="metricas-proyecto">
-                <option>Todos los proyectos</option>
-                <option>Sistema CuidApp</option>
-                <option>Portal Universitario</option>
-                <option>Módulo Rikimaka</option>
-              </select>
+              <select id="metricas-proyecto"></select>
             </div>
             <button type="submit" class="btn btn--primary btn--wide">Generar</button>
             <button type="button" class="btn btn--wide" id="btn-exportar-pdf">Exportar PDF</button>
@@ -787,7 +672,8 @@
   <script src="../js/reporte-diario-crud.js"></script>
   <script src="../js/catalogo-proyectos-crud.js"></script>
   <script src="../js/asignacion-personal.js"></script>
-  <script src="../js/feriados-y-solicitudes.js"></script>
+  <script src="../js/feriados-y-vacaciones.js"></script>
+  <script src="../js/solicitudes-y-metricas.js"></script>
   <script src="../js/busqueda-global-y-refresco.js"></script>
   <script src="../js/eventos-y-arranque.js"></script>
 </body>

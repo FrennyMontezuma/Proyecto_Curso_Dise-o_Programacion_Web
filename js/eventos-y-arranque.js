@@ -37,21 +37,17 @@ $("btn-cancelar-proyecto").addEventListener("click", () => { limpiarFormProyecto
 $("form-asignacion").addEventListener("submit", guardarAsignacion);
 $("btn-cancelar-asignacion").addEventListener("click", () => { $("form-asignacion").reset(); mostrarMensaje("msg-asignacion", ""); });
 
-// Feriados, períodos, calendario y métricas
+// Feriados y vacaciones: feriados, períodos y calendario
 $("form-feriado").addEventListener("submit", guardarFeriado);
-$("btn-cancelar-feriado").addEventListener("click", () => {
-  $("form-feriado").reset();
-  $("feriado-id").value = "";
-  mostrarMensaje("msg-feriado", "");
-});
+validarEnVivo($("form-feriado"), reglasFeriado);
+$("btn-cancelar-feriado").addEventListener("click", () => { limpiarFormFeriado(); mostrarMensaje("msg-feriado", ""); });
 $("form-periodo").addEventListener("submit", guardarPeriodo);
-$("btn-cancelar-periodo").addEventListener("click", () => {
-  $("form-periodo").reset();
-  $("periodo-id").value = "";
-  mostrarMensaje("msg-periodo", "");
-});
+validarEnVivo($("form-periodo"), reglasPeriodo);
+$("btn-cancelar-periodo").addEventListener("click", () => { limpiarFormPeriodo(); mostrarMensaje("msg-periodo", ""); });
 $("btn-mes-anterior").addEventListener("click", () => { cambiarMesCalendario(-1); });
 $("btn-mes-siguiente").addEventListener("click", () => { cambiarMesCalendario(1); });
+
+// Solicitudes y reportes: métricas y exportar
 $("form-metricas").addEventListener("submit", actualizarMetricasReportes);
 $("btn-exportar-pdf").addEventListener("click", () => { window.print(); });
 
