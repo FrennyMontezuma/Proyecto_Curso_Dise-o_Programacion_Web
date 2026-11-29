@@ -4,7 +4,6 @@
   --color-primary: #2b67aa;
   --color-primary-dark: #1f5088;
   --color-bg: #ffffff;
-  --color-surface: #ffffff;
   --color-sidebar: #f4f4f4;
   --color-brandbar: #e2e6ee;
   --color-panel: #e1e6f0;
@@ -20,14 +19,9 @@
   --color-warn-bg: #fff0b8;
   --color-warn-bd: #e0c04a;
   --color-warn: #6f5400;
-  --color-info-bg: #d6e6fb;
-  --color-info-bd: #8fb3e8;
-  --color-info: #1b4a8a;
   --color-danger-bg: #f8d6d6;
   --color-danger-bd: #e08e8e;
   --color-danger: #a02020;
-  --color-bar-ok: #7ccc7c;
-  --color-bar-danger: #e07b7b;
   --color-ink: #0b1230;
   --color-white: #ffffff;
   --color-black: #000000;
@@ -57,6 +51,21 @@
   --radius: 6px;
   --radius-lg: 44px;
   --shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  --color-active-bg: #dbe7fb;
+  --color-active-bd: #7a9bd8;
+  --color-tile-bd: #d8dce3;
+  --color-card-bd: #e3e6eb;
+  --color-btn-bd: #a9afb8;
+  --color-btn-hover: #eef1f6;
+  --color-btn-gray-bd: #666666;
+  --color-row-line: #d6dae0;
+  --color-th-bg: #eeeeee;
+  --color-th-line: #bbbbbb;
+  --color-grid-line: #9aa0a8;
+  --color-th-grid-bg: #e6e6e6;
+  --color-legend-bd: #aaaaaa;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
 *,
@@ -346,12 +355,13 @@ body:not(:has(:target)) #login {
 
 /* Pestaña del menu */
 body:has(#dashboard:target, #dashboard :target) #menu a[href="#dashboard"],
+body:has(#reporte-diario:target, #reporte-diario :target) #menu a[href="#reporte-diario"],
 body:has(#feriados:target, #feriados :target) #menu a[href="#feriados"],
 body:has(#solicitudes:target, #solicitudes :target) #menu a[href="#solicitudes"],
 body:has(#catalogo:target, #catalogo :target) #menu a[href="#catalogo"],
 body:has(#asignacion:target, #asignacion :target) #menu a[href="#asignacion"] {
-  background: #dbe7fb;
-  border-color: #7a9bd8;
+  background: var(--color-active-bg);
+  border-color: var(--color-active-bd);
   font-weight: 700;
   text-decoration: underline;
 }
@@ -498,7 +508,7 @@ body:has(#vista option[value="colaborador"]:checked) #dashboard .admin-only {
   }
 
   .view,
-.aviso {
+  .aviso {
     scroll-margin-top: 4.5rem;
   }
 }
@@ -506,8 +516,8 @@ body:has(#vista option[value="colaborador"]:checked) #dashboard .admin-only {
 @media (max-width: 800px) {
 
   .contenedor-grid--2,
-.contenedor-grid--4,
-.tiles {
+  .contenedor-grid--4,
+  .tiles {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -570,7 +580,7 @@ body:has(#vista option[value="colaborador"]:checked) #dashboard .admin-only {
   min-height: 84px;
   padding: var(--space-3);
   background: var(--color-white);
-  border: 1px solid #d8dce3;
+  border: 1px solid var(--color-tile-bd);
   border-radius: 14px;
   box-shadow: var(--shadow);
   color: var(--color-brand);
@@ -588,9 +598,9 @@ body:has(#vista option[value="colaborador"]:checked) #dashboard .admin-only {
 
 .card--login {
   background: var(--color-white);
-  border: 1px solid #e3e6eb;
+  border: 1px solid var(--color-card-bd);
   border-radius: var(--radius-lg);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-card);
   padding: var(--space-5) var(--space-4);
 }
 
@@ -631,7 +641,7 @@ body:has(#vista option[value="colaborador"]:checked) #dashboard .admin-only {
 }
 
 .kpi__label {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--color-muted);
 }
 
@@ -782,7 +792,7 @@ input[type="date"]:focus-within {
   min-height: 24px;
   padding: 4px var(--space-3);
   border-radius: 4px;
-  border: 1px solid #a9afb8;
+  border: 1px solid var(--color-btn-bd);
   background: var(--color-white);
   color: var(--color-text);
   cursor: pointer;
@@ -791,7 +801,7 @@ input[type="date"]:focus-within {
 }
 
 .btn:hover {
-  background: #eef1f6;
+  background: var(--color-btn-hover);
 }
 
 .btn--primary {
@@ -807,7 +817,7 @@ input[type="date"]:focus-within {
 
 .btn--gray {
   background: var(--color-gray-btn);
-  border-color: #666;
+  border-color: var(--color-btn-gray-bd);
   border-radius: 0;
 }
 
@@ -823,7 +833,7 @@ input[type="date"]:focus-within {
 
 .btn--sm {
   padding: 3px var(--space-2);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   min-height: 24px;
 }
 
@@ -859,13 +869,13 @@ td {
   padding: var(--space-2);
   text-align: left;
   vertical-align: middle;
-  border-bottom: 1px solid #d6dae0;
+  border-bottom: 1px solid var(--color-row-line);
 }
 
 th {
-  background: #eeeeee;
+  background: var(--color-th-bg);
   font-weight: 700;
-  border-bottom: 1px solid #bbb;
+  border-bottom: 1px solid var(--color-th-line);
 }
 
 td a {
@@ -875,12 +885,12 @@ td a {
 
 .table--grid th,
 .table--grid td {
-  border: 1px solid #9aa0a8;
+  border: 1px solid var(--color-grid-line);
   text-align: center;
 }
 
 .table--grid th {
-  background: #e6e6e6;
+  background: var(--color-th-grid-bg);
   font-weight: 400;
 }
 
@@ -894,7 +904,7 @@ td a {
   padding: 1px var(--space-3);
   border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -930,7 +940,7 @@ td a {
   gap: var(--space-2);
   align-items: center;
   margin-bottom: var(--space-2);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .dist__bar {
@@ -966,12 +976,9 @@ td a {
 
 .chart__group {
   display: flex;
-  flex-direction:
-    column;
-  align-items:
-    center;
-  justify-content:
-    flex-end;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
   height: 100%;
 }
 
@@ -998,7 +1005,7 @@ td a {
 .chart__labels {
   display: flex;
   justify-content: space-around;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   padding: var(--space-1) var(--space-3) 0;
 }
 
@@ -1006,7 +1013,7 @@ td a {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--color-muted);
   margin: var(--space-3) 0 0;
   align-items: center;
@@ -1028,7 +1035,7 @@ td a {
 
 .legend i.gray {
   background: var(--color-line-soft);
-  border-color: #aaa;
+  border-color: var(--color-legend-bd);
 }
 
 /*  Calendario */
@@ -1058,7 +1065,7 @@ td a {
 }
 
 .calendar .vacaciones {
-  background: #dcdcdc;
+  background: var(--color-gray-btn);
 }
 
 .calendar-nav {
@@ -1168,4 +1175,58 @@ td a {
 .footer .menu a {
   display: inline-block;
   padding: 4px var(--space-1);
+}
+
+/* ---------- Mensajes y validación de formularios (JavaScript) ---------- */
+.aviso--error {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-bd);
+  color: var(--color-danger);
+}
+
+.field__error {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.field__error:empty {
+  display: none;
+}
+
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+.contador {
+  text-align: right;
+  margin: 0;
+}
+
+.field--filter {
+  flex: 0 1 220px;
+}
+
+.sin-resultados {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-xs);
+  color: var(--color-muted);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.contenedor-flex--center {
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
